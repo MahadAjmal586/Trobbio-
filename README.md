@@ -68,3 +68,9 @@ cd assistant && .venv/bin/python tests/run_integration_tests.py   # end to end t
 The voices are fine-tuned from Meta's MMS-TTS, released under **CC BY-NC 4.0**: they may not be used commercially.
 The training speech comes from publicly available YouTube videos with human subtitles; the clips themselves are not
 published. Add a licence file for the code before publishing the repository.
+
+
+## Author
+
+**Author:** Shehzada Gushtasp Khan, Mahad Ajmal    
+**Institution:** Bahria University

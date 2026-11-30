@@ -1,0 +1,15 @@
+[Unit]
+Description=Voice service for the document assistant: Whisper + Suno Jano and All voices (port 8001, this PC only)
+After=network.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@/assistant
+ExecStart=/bin/bash -c "source ../env.sh; exec ../tts-training/.venv/bin/python voice_server.py"
+Environment=PYTHONUNBUFFERED=1
+Environment=HF_HUB_OFFLINE=1
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

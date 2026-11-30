@@ -1,0 +1,9 @@
+[Unit]
+Description=Training progress page for run %i (work/runs/%i/progress.html + progress.md)
+
+[Service]
+Type=oneshot
+User=@USER@
+WorkingDirectory=@ROOT@/tts-training
+ExecStart=@ROOT@/tts-training/.venv/bin/python progress_report.py --run %i
+Nice=10

@@ -1,0 +1,21 @@
+# Urdu podcast speech, worker a on mahad-1 (systemd voice-podcast@a, collect_podcasts.sh). Saved to "podcasts/mahad-1-a/".
+# Numbers are a plus, not required. Text still comes only from uploaded (human) Urdu subtitles; Whisper only checks.
+# This worker searches every 4th search line (offset 0) of config/queries_podcast.txt and publishes its database to shared_state/, so the
+# other three workers (this PC: state/*.db; other PC: shared_state/*.db) never take its videos or repeat its text.
+# started: 2026-11-30
+state: state/podcast_mahad-1_a.db
+dataset: podcasts/mahad-1-a
+queries: config/queries_podcast.txt
+shards: 4
+shard: 0
+share_state: true
+settings:
+  target_seconds: 36000           # 10 h of accepted speech per worker, then the worker idles (exit 7)
+  disk_cap_gb: 100
+  require_number: false
+  split_on_speaker_change: true   # one voice per clip (podcasts are conversations)
+  min_video_seconds: 300          # podcasts are long-form
+  max_video_seconds: 10800
+  max_minutes_per_video: 45       # a long episode has hundreds of candidate clips
+  min_voice_to_background_db: 20.0
+  accepted_languages: [ur, hi]

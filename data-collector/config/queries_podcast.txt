@@ -1,0 +1,54 @@
+# Urdu podcasts: category <TAB> search text. Lines starting with # are ignored. Searched with YouTube's Subtitles/CC
+# filter; only videos with an uploaded (human) Urdu track are used. Numbers are a plus, not required, so topics that are
+# full of figures (economy, business, sports, health) are listed first, then general talk shows.
+# Each of the 4 podcast workers searches every 4th line (shard in config/profiles/podcast_*.yaml): add new lines at the END.
+economy	اردو پوڈکاسٹ معیشت مہنگائی
+economy	پاکستان کی معیشت پوڈکاسٹ
+economy	ڈالر روپیہ معیشت گفتگو پوڈکاسٹ
+economy	بجٹ پر گفتگو پوڈکاسٹ اردو
+business	بزنس پوڈکاسٹ اردو
+business	کاروبار کیسے شروع کریں پوڈکاسٹ
+business	اسٹارٹ اپ پوڈکاسٹ اردو
+business	سرمایہ کاری پوڈکاسٹ اردو
+business	فری لانسنگ پوڈکاسٹ اردو
+finance	پراپرٹی رئیل اسٹیٹ پوڈکاسٹ اردو
+finance	اسٹاک مارکیٹ پوڈکاسٹ اردو
+sports	کرکٹ پوڈکاسٹ اردو
+sports	کرکٹ تجزیہ پوڈکاسٹ
+health	صحت پوڈکاسٹ اردو ڈاکٹر
+health	ڈاکٹر سے گفتگو پوڈکاسٹ
+health	نفسیات ذہنی صحت پوڈکاسٹ اردو
+health	غذائیت وزن کم کرنا پوڈکاسٹ اردو
+tech	ٹیکنالوجی پوڈکاسٹ اردو
+tech	مصنوعی ذہانت پوڈکاسٹ اردو
+tech	سائنس پوڈکاسٹ اردو
+education	تعلیم پوڈکاسٹ اردو
+education	کیریئر پوڈکاسٹ اردو
+education	طلبہ کے لیے پوڈکاسٹ اردو
+history	تاریخ پوڈکاسٹ اردو
+history	تاریخ پاکستان پوڈکاسٹ
+history	برصغیر کی تاریخ پوڈکاسٹ
+politics	سیاسی تجزیہ پوڈکاسٹ اردو
+politics	حالات حاضرہ پوڈکاسٹ
+news	خبروں پر گفتگو پوڈکاسٹ
+literature	اردو ادب پوڈکاسٹ
+literature	شاعری پر گفتگو پوڈکاسٹ
+literature	کتاب پر گفتگو پوڈکاسٹ اردو
+stories	کہانی پوڈکاسٹ اردو
+stories	اردو کہانیاں آڈیو
+stories	سچی کہانی پوڈکاسٹ
+religion	اسلامی تاریخ پوڈکاسٹ اردو
+society	معاشرہ پوڈکاسٹ اردو
+society	خاندان رشتے پوڈکاسٹ اردو
+society	خواتین پوڈکاسٹ اردو
+motivation	موٹیویشنل پوڈکاسٹ اردو
+motivation	کامیابی کی کہانی پوڈکاسٹ اردو
+interview	انٹرویو پوڈکاسٹ اردو
+interview	مہمان کے ساتھ گفتگو پوڈکاسٹ
+talk	اردو پوڈکاسٹ
+talk	پوڈکاسٹ اردو میں
+talk	urdu podcast
+talk	podcast in urdu
+talk	pakistani podcast urdu
+talk	urdu podcast episode
+talk	desi podcast urdu

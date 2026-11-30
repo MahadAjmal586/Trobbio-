@@ -1,0 +1,15 @@
+# Scores every checkpoint of run %i (e.g. tts-eval@sunojano) and exports the best to work/runs/%i/best_model/.
+[Unit]
+Description=Scores every %i checkpoint (Whisper CER + ECAPA speaker similarity, on CPU), exports the best
+After=network.target
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@/tts-training
+ExecStart=/bin/bash -c "set +eu; source ../env.sh; exec .venv/bin/python evaluate.py --run %i --watch --device cpu >> work/runs/%i-eval.log 2>&1"
+Restart=on-failure
+RestartSec=300
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,19 @@
+# Podcast collector worker %i (a or b). Two per GPU. Set COLLECTOR_PC to this PC's profile name if it is not a lab PC.
+[Unit]
+Description=Urdu podcast speech collector, worker %i (data-collector/collect_podcasts.sh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+ExecStart=/bin/bash -c 'cd "@ROOT@/data-collector" && exec ./collect_podcasts.sh %i'
+Restart=always
+RestartSec=60
+Nice=5
+# Clean stop: SIGALRM goes to the loop only, which passes it on so the collector saves its progress first.
+KillMode=mixed
+KillSignal=SIGALRM
+TimeoutStopSec=150
+
+[Install]
+WantedBy=multi-user.target

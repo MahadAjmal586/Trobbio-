@@ -1,0 +1,33 @@
+# Stop conditions
+target_seconds: 3600        # accepted speech to collect before stopping
+disk_cap_gb: 50             # this folder may not grow past this size
+
+# Which videos to look at
+search_window: 30           # results fetched from a source per pass
+min_video_seconds: 30
+max_video_seconds: 5400
+max_minutes_per_video: 10   # a video still unfinished after this long is marked timed_out and skipped
+spoken_languages: [ur, hi, pa]   # YouTube often labels Urdu audio as hi; blank is allowed too
+
+# Human-subtitle check (see numbers_ur.classify_track)
+min_cues: 5
+max_madda_dropped: 0.5
+min_punctuation_per_100: 0.5
+
+# Clip cutting
+min_clip_seconds: 15.0
+max_clip_seconds: 19.8      # saved files gain clip_padding_seconds on each end, so they stay at or under 20 s
+max_cue_gap_seconds: 2.0   # consecutive subtitle lines further apart than this are not merged into one clip
+clip_padding_seconds: 0.1
+sample_rate: 24000
+
+# Clear-voice checks
+min_voice_to_background_db: 15.0
+max_clipped_fraction: 0.001
+
+# Speech-matches-text checks (Whisper is a checker only and never supplies text)
+whisper_model: medium
+gpu_memory_limit_gb: 15.5    # lab PC RTX A4000 (16 GB): use everything that is free, keeping 0.5 GB spare. Counts the whole card (other programs too)
+accepted_languages: [ur, hi, pa]
+accept_similarity: 0.60     # at or above this, plus a number match: accepted
+review_similarity: 0.40     # between review and accept: dataset/review/

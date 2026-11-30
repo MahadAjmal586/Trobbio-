@@ -1,0 +1,15 @@
+[Unit]
+Description=Document assistant web page (agent.py orchestrator + OCR + Chroma/SQLite + voice), port 8000
+After=network.target ollama.service voice-agent.service
+Wants=ollama.service voice-agent.service
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@/assistant
+ExecStart=@ROOT@/assistant/.venv/bin/python app.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

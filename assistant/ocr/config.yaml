@@ -1,0 +1,39 @@
+# Settings for main.py. Tuned for the RTX 2050 (4 GB VRAM).
+device: gpu:0            # "cpu" to run without the GPU
+
+input_dir: input         # relative paths are relative to this folder
+output_dir: output
+
+pdf_zoom: 2.0            # PDF pages are rendered at 2 x 72 = 144 dpi (PaddleX's default)
+deskew: true             # straighten pages tilted by 0.3-5 degrees (scans) before OCR
+repair_tables: true      # rebuild tables from the OCR line positions when the table model gets the structure wrong
+borderless_tables: true  # turn label/value blocks without ruling (totals, account details) into tables
+
+# Charts -> data tables with PP-Chart2Table (dococr/charts.py). On the GPU about 4 s per chart and ~1.1 GB VRAM;
+# on the CPU about 2 minutes per chart. The model is only used when a page actually has a chart.
+charts:
+  enabled: true
+  device: gpu:0
+  # model_dir: /path/to/PP-Chart2Table_fp16   # default: converted automatically from the official model
+
+# What PP-StructureV3 does on each page. Formula / seal models cost extra VRAM and time,
+# so they are off unless your documents need them. (Chart recognition is the `charts:` section above.)
+pipeline:
+  use_doc_orientation_classify: true   # fixes pages scanned upside down / sideways
+  use_doc_unwarping: false             # only for photos of curved pages; slow
+  use_textline_orientation: false
+  use_table_recognition: true          # the important one for financial documents
+  use_formula_recognition: false
+  use_seal_recognition: false
+  use_region_detection: true
+
+# Model choice. "server" models are more accurate; switch to the PP-OCRv5_mobile_* pair if the GPU runs out of memory.
+# The server detector needs too much memory for 4 GB next to the layout + table models, so detection uses the
+# mobile model; recognition (which decides the characters) stays on the more accurate server model.
+models:
+  text_detection_model_name: PP-OCRv5_mobile_det
+  text_recognition_model_name: PP-OCRv5_server_rec
+  text_recognition_batch_size: 4
+
+# Extra arguments for PP-StructureV3's predict(), e.g. use_table_orientation_classify: false
+predict: {}

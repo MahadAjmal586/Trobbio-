@@ -1,0 +1,11 @@
+# Number-speech dataset 7, started automatically once "dataset 6/" reached its target. Saved to "dataset 7/".
+# State starts as a copy of dataset6's, so search positions continue and no speech already saved is saved again.
+# started: 2026-11-22
+state: state/dataset7.db
+dataset: dataset 7
+queries: config/queries_dataset2.txt
+continue_from: state/dataset6.db
+settings:
+  target_seconds: 18000
+  min_voice_to_background_db: 20.0
+  accepted_languages: [ur, hi]

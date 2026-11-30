@@ -1,0 +1,18 @@
+# Fine-tuning with tts-training/configs/%i.json, e.g. tts-train@shehzada_sunojano. Resumes from the newest checkpoint.
+[Unit]
+Description=MMS Urdu VITS fine-tune (%i), resumes from the newest checkpoint
+After=network.target
+StartLimitIntervalSec=3600
+StartLimitBurst=5
+
+[Service]
+User=@USER@
+WorkingDirectory=@ROOT@/tts-training
+ExecStart=@ROOT@/tts-training/train.sh @ROOT@/tts-training/configs/%i.json fg
+Restart=on-failure
+RestartSec=120
+KillSignal=SIGINT
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

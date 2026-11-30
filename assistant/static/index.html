@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document assistant</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true"></span>Document assistant</div>
+  <div class="pills" id="status" aria-live="polite"><span class="pill">connecting…</span></div>
+</header>
+
+<main class="layout">
+  <aside class="panel" aria-labelledby="docs-title">
+    <div class="panel-head">
+      <h2 id="docs-title">Documents</h2>
+      <span class="muted small" id="doc-count"></span>
+    </div>
+    <label class="drop" id="drop">
+      <input type="file" id="file" multiple hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      <span><b>Choose files</b> or drop them here</span>
+      <span class="muted small">PDF (scanned or digital), images, Word, PowerPoint, Excel, CSV, TXT, MD.
+        Scanned pages and images are read by the OCR.</span>
+    </label>
+    <p class="note" id="upload-msg" aria-live="polite"></p>
+    <ul class="doc-list" id="doc-list"><li class="muted small">loading…</li></ul>
+  </aside>
+
+  <section class="panel chat" aria-labelledby="chat-title">
+    <div class="panel-head">
+      <h2 id="chat-title">Ask about your documents</h2>
+      <button class="ghost" id="new-chat" type="button">New conversation</button>
+    </div>
+
+    <div class="voice-bar">
+      <span class="muted small">Spoken reply</span>
+      <div class="segmented" id="voice-pick" role="radiogroup" aria-label="Spoken reply voice">
+        <button type="button" role="radio" data-voice="" aria-checked="true">Text only</button>
+        <button type="button" role="radio" data-voice="sunojano" aria-checked="false">Suno Jano</button>
+        <button type="button" role="radio" data-voice="all30h" aria-checked="false">All voices</button>
+      </div>
+      <select id="speaker" hidden aria-label="Speaker of the All voices model"></select>
+      <span class="muted small" id="voice-note"></span>
+    </div>
+
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="empty" id="empty">
+        <p><b>Type a question or press the microphone.</b></p>
+        <p class="muted small">Answers come from your documents and name the file and page. Choose a voice above to
+          hear the answer in Urdu.</p>
+      </div>
+    </div>
+
+    <form class="composer" id="composer">
+      <textarea id="question" rows="1" dir="auto" placeholder="e.g. What is the closing balance on the bank statement?"></textarea>
+      <button type="button" class="icon-btn" id="mic" title="Ask by voice">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <span class="sr">Ask by voice</span>
+      </button>
+      <button class="primary" id="send" type="submit">Ask</button>
+      <input type="file" id="audio-file" accept="audio/*" hidden>
+    </form>
+    <p class="note small" id="mic-note"></p>
+  </section>
+</main>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-card" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="panel-head">
+      <div><h2 id="drawer-title"></h2><span class="muted small" id="drawer-sub"></span></div>
+      <button class="ghost" id="drawer-close" type="button">Close</button>
+    </div>
+    <div class="pages" id="drawer-pages"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
